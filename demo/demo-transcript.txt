@@ -1,0 +1,29 @@
+$ python3 -m truesplit split --input examples/warung-idr.json
+TrueSplit  IDR  subtotal 137,500.00  total 137,362.50
+exact total 13736250 minor units, rounding delta 0
+
+  Jef    weight     2  ideal  50945000/11  pays    46,313.63
+  Ana    weight     1  ideal  25472500/11  pays    23,156.82  (largest-remainder +1)
+  Budi   weight   3/2  ideal  38208750/11  pays    34,735.23  (largest-remainder +1)
+  Citra  weight     1  ideal  36472500/11  pays    33,156.82  (largest-remainder +1; floor applied)
+
+proof: shares sum to 13736250 minor units; equals total: True
+
+$ python3 -m truesplit split --amount 100.00 --people Ana,Budi,Citra --tax 8.875 --tip 15
+TrueSplit  USD  subtotal 100.00  total 123.88
+exact total 24775/2 minor units, rounding delta 1/2
+
+  Ana    weight     1  ideal      12388/3  pays        41.30  (largest-remainder +1)
+  Budi   weight     1  ideal      12388/3  pays        41.29
+  Citra  weight     1  ideal      12388/3  pays        41.29
+
+proof: shares sum to 12388 minor units; equals total: True
+
+$ python3 -m truesplit split --input examples/hostile.json  # hostile input
+{"error": {"code": "bad_amount", "message": "amount '1e9' is not a plain non-negative decimal (no sign, exponent, separators, or non-ASCII digits)"}}
+exit=2
+
+$ python3 -m unittest discover -s tests
+Ran 51 tests in 2.508s
+
+OK
