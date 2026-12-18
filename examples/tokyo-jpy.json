@@ -1,0 +1,6 @@
+{
+  "amount": "12345",
+  "currency": "JPY",
+  "tax_percent": "10",
+  "participants": ["Ana", "Budi", "Citra"]
+}

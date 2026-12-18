@@ -1,0 +1,12 @@
+{
+  "amount": "137500.00",
+  "currency": "IDR",
+  "discount_percent": "10",
+  "tax_percent": "11",
+  "participants": [
+    {"name": "Jef", "weight": "2"},
+    {"name": "Ana", "weight": "1"},
+    {"name": "Budi", "weight": "3/2", "cap": "40000.00"},
+    {"name": "Citra", "weight": "1", "floor": "10000.00"}
+  ]
+}
